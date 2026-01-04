@@ -1,17 +1,19 @@
 {
     "public": false,
     "manifestVersion": 1,
-    "id": "WSJF-extension",
-    "publisher": "MS-Agile-SAFe",
-    "version": "1.2.0",
-    "name": "WSJF (Weighted Shortest Job First)",
-    "description": "Auto calculates WSJF (weighted shortest job first) per work item and stores it in a work item field.",
+    "id": "WSJF-CLCH-extension",
+    "publisher": "CLCH",
+    "version": "1.0.0",
+    "name": "WSJF with Strategic Alignment (CLCH)",
+    "description": "Auto calculates WSJF (weighted shortest job first) with Strategic Alignment per work item and stores it in a work item field. Customized for CLCH Activity Tracker.",
     "categories": [
         "Azure Boards"
     ],
     "tags": [
         "WSJF",
-        "SAFe"
+        "SAFe",
+        "Strategic Alignment",
+        "CLCH"
     ],
     "targets": [
         {
@@ -38,7 +40,7 @@
                 "ms.vss-web.collection-admin-hub-group"
             ],
             "properties": {
-                "name": "WSJF",
+                "name": "WSJF (CLCH)",
                 "uri": "wsjfSettings.html"
             }
         },

@@ -67,6 +67,9 @@ export class Settings {
                     case "rroevalue":
                         that._selectedFields.rvField = fieldReferenceName;
                         break;
+                    case "strategicAlignment":
+                        that._selectedFields.saField = fieldReferenceName;
+                        break;
                     case "effort":
                         that._selectedFields.effortField = fieldReferenceName;
                         break;
@@ -105,14 +108,14 @@ export class Settings {
     public initialize() {
         let hubContent = $(".hub-content");
         let uri = VSS.getWebContext().collection.uri + "_admin/_process";
-        
+
         let descriptionText = "{0} is a concept of {1} used for weighing the cost of delay with job size.";
         let header = $("<div />").addClass("description-text bowtie").appendTo(hubContent);
         header = $("<div />").addClass("description-text bowtie").appendTo(hubContent);
         header.html(Utils_string.format(descriptionText));
 
         $("<img src='https://www.scaledagileframework.com/wp-content/uploads/2014/07/Figure-2.-A-formula-for-calculating-WSJF.png' />").addClass("description-image").appendTo(hubContent);
-        
+
         descriptionText = "You must add a custom decimal field from the {0} to each work item type you wish to compute WSJF.";
         header = $("<div />").addClass("description-text bowtie").appendTo(hubContent);
         header.html(Utils_string.format(descriptionText, "<a target='_blank' href='" + uri +"'>process hub</a>"));
@@ -121,7 +124,7 @@ export class Settings {
 
         var menubarOptions = {
             items: [
-                { id: "save", icon: "icon-save", title: "Save the selected field" }   
+                { id: "save", icon: "icon-save", title: "Save the selected field" }
             ],
             executeAction:(args) => {
                 var command = args.get_commandName();
@@ -146,6 +149,9 @@ export class Settings {
         let rvContainer = $("<div />").addClass("settings-control").appendTo(container);
         $("<label />").text("RR-OE Values Field").appendTo(rvContainer);
 
+        let saContainer = $("<div />").addClass("settings-control").appendTo(container);
+        $("<label />").text("Strategic Alignment Field").appendTo(saContainer);
+
         let effortContainer = $("<div />").addClass("settings-control").appendTo(container);
         $("<label />").text("Effort Field").appendTo(effortContainer);
 
@@ -163,11 +169,12 @@ export class Settings {
                 }
                 else {
                     console.log("Failed to retrieve fields from storage, defaulting values")
-					//Enter in your config referenceName for "rvField" and "wsjfField"
+					//Enter in your config referenceName for "rvField", "saField" and "wsjfField"
                     this._selectedFields = {
                         bvField: "Microsoft.VSTS.Common.BusinessValue",
                         tcField: "Microsoft.VSTS.Common.TimeCriticality",
                         rvField: null,
+                        saField: null,
                         effortField: "Microsoft.VSTS.Scheduling.Effort",
                         wsjfField: null,
                         roundTo: 0
@@ -178,6 +185,7 @@ export class Settings {
                     Controls.create(Combo, bvContainer, this.getComboOptions("businessValue", fieldList, this._selectedFields.bvField));
                     Controls.create(Combo, tcContainer, this.getComboOptions("timeCriticality", fieldList, this._selectedFields.tcField));
                     Controls.create(Combo, rvContainer, this.getComboOptions("rroevalue", fieldList, this._selectedFields.rvField));
+                    Controls.create(Combo, saContainer, this.getComboOptions("strategicAlignment", fieldList, this._selectedFields.saField));
                     Controls.create(Combo, effortContainer, this.getComboOptions("effort", fieldList, this._selectedFields.effortField));
                     Controls.create(Combo, wsjfContainer, this.getComboOptions("wsjf", fieldList, this._selectedFields.wsjfField));
                     Controls.create(Combo, roundToContainer, this.getNumeralComboOptions("roundTo", [-1,0,1,2,3], this._selectedFields.roundTo));
@@ -186,7 +194,7 @@ export class Settings {
                     VSS.notifyLoadSucceeded();
                 });
             });
-        });  
+        });
     }
 
     private save() {
@@ -197,10 +205,10 @@ export class Settings {
                 this.updateSaveButton();
             });
         });
-    } 
+    }
 
     private updateSaveButton() {
-        var buttonState = (this._selectedFields.bvField && this._selectedFields.tcField && this._selectedFields.rvField &&
+        var buttonState = (this._selectedFields.bvField && this._selectedFields.tcField && this._selectedFields.rvField && this._selectedFields.saField &&
                             this._selectedFields.effortField && this._selectedFields.wsjfField) && this._changeMade
                             ? Menus.MenuItemState.None : Menus.MenuItemState.Disabled;
 

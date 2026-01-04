@@ -39,6 +39,9 @@ function updateWSJFOnForm(storedFields: StoredFieldReferences) {
       var matchingRROEValueFields = fields.filter(
         (field) => field.referenceName === storedFields.rvField
       );
+      var matchingStrategicAlignmentFields = fields.filter(
+        (field) => field.referenceName === storedFields.saField
+      );
       var matchingEffortFields = fields.filter(
         (field) => field.referenceName === storedFields.effortField
       );
@@ -54,6 +57,7 @@ function updateWSJFOnForm(storedFields: StoredFieldReferences) {
           storedFields.bvField,
           storedFields.tcField,
           storedFields.rvField,
+          storedFields.saField,
           storedFields.effortField,
         ])
         .then((values) => {
@@ -69,6 +73,10 @@ function updateWSJFOnForm(storedFields: StoredFieldReferences) {
             values[storedFields.rvField] !== undefined || NaN
               ? Number(values[storedFields.rvField])
               : 0;
+          var strategicAlignment =
+            values[storedFields.saField] !== undefined || NaN
+              ? Number(values[storedFields.saField])
+              : 0;
           var effort =
             values[storedFields.effortField] !== undefined || NaN
               ? Number(values[storedFields.effortField])
@@ -76,7 +84,7 @@ function updateWSJFOnForm(storedFields: StoredFieldReferences) {
 
           var wsjf = 0;
           if (effort > 0) {
-            wsjf = (businessValue + timeCriticality + rroevalue) / effort;
+            wsjf = (businessValue + timeCriticality + rroevalue + strategicAlignment) / effort;
             if (roundTo > -1) {
               wsjf =
                 Math.round(wsjf * Math.pow(10, roundTo)) /
@@ -98,6 +106,7 @@ function updateWSJFOnGrid(
     storedFields.bvField,
     storedFields.tcField,
     storedFields.rvField,
+    storedFields.saField,
     storedFields.effortField,
     storedFields.wsjfField,
   ];
@@ -109,7 +118,8 @@ function updateWSJFOnGrid(
       .then((workItem: TFS_Wit_Contracts.WorkItem) => {
         if (
           storedFields.wsjfField !== undefined &&
-          storedFields.rvField !== undefined
+          storedFields.rvField !== undefined &&
+          storedFields.saField !== undefined
         ) {
           var businessValue = Number(workItem.fields[storedFields.bvField]) || 0;
 
@@ -118,12 +128,14 @@ function updateWSJFOnGrid(
 
           var rroevalue = Number(workItem.fields[storedFields.rvField]) || 0;
 
+          var strategicAlignment = Number(workItem.fields[storedFields.saField]) || 0;
+
           var effort = Number(workItem.fields[storedFields.effortField]) || 0;
           var roundTo: number = storedFields.roundTo;
 
           var wsjf = 0;
           if (effort > 0) {
-            wsjf = (businessValue + timeCriticality + rroevalue) / effort;
+            wsjf = (businessValue + timeCriticality + rroevalue + strategicAlignment) / effort;
             if (roundTo > -1) {
               wsjf =
                 Math.round(wsjf * Math.pow(10, roundTo)) / Math.pow(10, roundTo);
@@ -169,6 +181,7 @@ var formObserver = (context) => {
             storedFields.effortField &&
             storedFields.tcField &&
             storedFields.rvField &&
+            storedFields.saField &&
             storedFields.wsjfField
           ) {
             //If one of fields in the calculation changes
@@ -176,6 +189,7 @@ var formObserver = (context) => {
               args.changedFields[storedFields.bvField] !== undefined ||
               args.changedFields[storedFields.tcField] !== undefined ||
               args.changedFields[storedFields.rvField] !== undefined ||
+              args.changedFields[storedFields.saField] !== undefined ||
               args.changedFields[storedFields.effortField] !== undefined
             ) {
               updateWSJFOnForm(storedFields);
@@ -201,6 +215,7 @@ var formObserver = (context) => {
             storedFields.effortField &&
             storedFields.tcField &&
             storedFields.rvField &&
+            storedFields.saField &&
             storedFields.wsjfField
           ) {
             updateWSJFOnForm(storedFields);
@@ -229,6 +244,7 @@ var contextProvider = (context) => {
             storedFields.effortField &&
             storedFields.tcField &&
             storedFields.rvField &&
+            storedFields.saField &&
             storedFields.wsjfField
           ) {
             var workItemIds = args.workItemIds;
@@ -269,4 +285,3 @@ VSS.register(
   `${extensionContext.publisherId}.${extensionContext.extensionId}.wsjf-contextMenu`,
   contextProvider
 );
-
