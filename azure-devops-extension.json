@@ -2,7 +2,7 @@
     "public": false,
     "manifestVersion": 1,
     "id": "WSJF-CLCH-extension",
-    "publisher": "CLCH",
+    "publisher": "CLCH-NHS",
     "version": "1.0.0",
     "name": "WSJF with Strategic Alignment (CLCH)",
     "description": "Auto calculates WSJF (weighted shortest job first) with Strategic Alignment per work item and stores it in a work item field. Customized for CLCH Activity Tracker.",
@@ -109,12 +109,12 @@
     },
     "links": {
         "support": {
-            "uri": "https://github.com/Microsoft/vsts-wsjf-extension/issues"
+            "uri": "https://github.com/jon-nhs/strategicwsjf/issues"
         }
     },
     "repository": {
         "type": "git",
-        "uri": "https://github.com/Microsoft/vsts-wsjf-extension"
+        "uri": "https://github.com/jon-nhs/strategicwsjf"
     },
     "branding": {
         "color": "rgb(220, 235, 252)",
